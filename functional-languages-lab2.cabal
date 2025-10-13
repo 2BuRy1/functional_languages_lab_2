@@ -1,0 +1,57 @@
+cabal-version:       2.2
+
+name:                functional-languages-lab2
+version:             0.1.0.0
+-- synopsis:
+-- description:
+homepage:            https://github.com/githubuser/functional-languages-lab2#readme
+license:             MIT
+license-file:        LICENSE
+author:              BuRy
+maintainer:          BuRy
+copyright:           2025 BuRy
+category:            Web
+build-type:          Simple
+extra-source-files:  README.md
+                     CHANGELOG.md
+
+common warnings
+  ghc-options: -Wall
+               -Wcompat
+               -Widentities
+               -Wincomplete-record-updates
+               -Wincomplete-uni-patterns
+               -Wmissing-export-lists
+               -Wmissing-home-modules
+               -Wpartial-fields
+               -Wredundant-constraints
+  default-language: Haskell2010
+
+library
+  import: warnings
+  exposed-modules: Structure
+  hs-source-dirs: src
+  build-depends: base >= 4.7 && < 5
+               , hashable
+
+executable functional-languages-lab2
+  import: warnings
+  hs-source-dirs: app
+  main-is: Main.hs
+  build-depends: base >= 4.7 && < 5
+               , functional-languages-lab2
+
+test-suite functional-languages-lab2-test
+  import: warnings
+  type: exitcode-stdio-1.0
+  hs-source-dirs: test
+  main-is: Main.hs
+  build-depends: base >= 4.7 && < 5
+               , functional-languages-lab2
+               , hashable
+               , HUnit
+               , QuickCheck
+
+source-repository head
+  type:     git
+  location: https://github.com/githubuser/functional-languages-lab2
